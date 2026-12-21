@@ -44,7 +44,7 @@ These settings live outside the repository and cannot be checked by automated te
 - **Vercel:** turn off automatic production deployments, so that only the CI deploy job triggers them.
 - **GitHub branch protection on `main`:** require the `check` job to pass before merging.
 - **GitHub Actions secret:** add `VERCEL_DEPLOY_HOOK_URL` with the deploy hook URL from the Vercel project settings.
-- **Agents (`.github/workflows/claude.yml`):** install the Claude GitHub App on the repository and add the `ANTHROPIC_API_KEY` Actions secret.
+- **Agents (`.github/workflows/claude.yml`):** install the Claude GitHub App on the repository and add one Actions secret: `ANTHROPIC_API_KEY` (Claude Console key with API credits) or `CLAUDE_CODE_OAUTH_TOKEN` (run `claude setup-token`; uses your Claude Pro/Max plan). Not both.
 
 ## Testing conventions
 

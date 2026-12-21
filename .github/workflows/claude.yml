@@ -1,7 +1,9 @@
 name: Claude agents
 
 # Dark factory entry points. Only users with write access can trigger runs
-# (checked by claude-code-action). Requires the ANTHROPIC_API_KEY secret and
+# (checked by claude-code-action). Requires ONE of these secrets: ANTHROPIC_API_KEY
+# (Claude Console key with API credits) or CLAUDE_CODE_OAUTH_TOKEN (from
+# `claude setup-token`, uses a Claude Pro/Max plan). Set only one. Also requires
 # the Claude GitHub App installed on this repository.
 #
 # - Label an issue `needs-spec`  -> agent writes the spec (/spec) and pushes a branch.
@@ -53,6 +55,7 @@ jobs:
       - uses: anthropics/claude-code-action@v1
         with:
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           claude_args: |
             --allowedTools "Bash(pnpm lint:*),Bash(pnpm format:*),Bash(pnpm typecheck:*),Bash(pnpm test:*),Bash(pnpm build:*)"
 
@@ -82,6 +85,7 @@ jobs:
       - uses: anthropics/claude-code-action@v1
         with:
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           label_trigger: ${{ github.event.label.name }}
           track_progress: true
           prompt: |
@@ -115,6 +119,7 @@ jobs:
       - uses: anthropics/claude-code-action@v1
         with:
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           prompt: |
             REPO: ${{ github.repository }}
             PR NUMBER: ${{ github.event.pull_request.number }}
