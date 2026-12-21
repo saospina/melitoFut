@@ -39,7 +39,7 @@ Full details can be found in `specs/constitution.md`. Key principles:
 
 - `@docs/architecture.md`: Covers architecture, infrastructure, match sequence, data model, and key design decisions.
 - `@docs/backlog.md`: Contains 21 tickets (FUT-01 through FUT-21), including epics, priorities, dependencies, and acceptance criteria.
-- The active project board is available on GitHub Projects under **MelitoFut** (https://github.com/users/saospina/projects/5). Each ticket is a GitHub issue titled `FUT-XX · <title>`. Its state is a label: `needs-spec` → `spec-review` → `ready` → `in-progress` → `done`; `manual` marks work only the organizer can do (Meta, Vercel). Adding `needs-spec` or `ready` to an issue starts an agent (`.github/workflows/claude.yml`).
+- The active project board is available on GitHub Projects under **MelitoFut** (https://github.com/users/saospina/projects/5). Each ticket is a GitHub issue (#4 to #24) titled `FUT-XX · <title>`. Its state is a label: `backlog` → `needs-spec` → `spec-review` → `ready` → `in-progress` → `done`; `manual` marks work only the organizer can do (Meta, Vercel). Adding `needs-spec` or `ready` to an issue starts an agent (`.github/workflows/claude.yml`).
 
 ## Commands
 
